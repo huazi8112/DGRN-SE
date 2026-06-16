@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function changeImg( stub , postfix , srcfiles_str , h , widths_str , titles_str , n_tables ) {
+  var imgID = stub + "_" + postfix
+  var titleID = stub + "_" + postfix + "_title"
+  var srcfiles = srcfiles_str.split(",");
+  var widths = widths_str.split(",");
+  var titles = titles_str.split(",");
+  var srcfilenames = []; 
+  var si;
+  for (si = 0; si < srcfiles.length; si++) {
+      var path_as_list = srcfiles[ si ].split("/");
+      srcfilenames.push(path_as_list[ path_as_list.length - 1 ]);
+  }
+  var current_srcfilename_path_as_list = document.getElementById(imgID).src.split("/");
+  var current_srcfilename = current_srcfilename_path_as_list[ current_srcfilename_path_as_list.length - 1 ];
+  var i = ( srcfilenames.indexOf( current_srcfilename ) + 1 ) % srcfiles.length;
+  var srcfile = srcfiles[ i ];
+  var w = widths[ i ];
+  var title = titles[ i ];
+  document.getElementById(titleID).innerHTML = title;
+  document.getElementById(imgID).src = srcfile;
+  document.getElementById(imgID).height = h;
+  document.getElementById(imgID).width = w;
+  document.getElementById(imgID).style.display = "inline";
+    var i;
+    for (i = 0; i < n_tables; i++) {
+      var table_ID = stub + "_" + postfix + "_table_" + i;
+      document.getElementById(table_ID).style.display = "none";
+    }
+}
+</script>
+<script>
+function changeTable( stub , table_i , n_tables , postfix , images , title ) {
+  if( images ){
+    var imgID = stub + "_" + postfix
+    document.getElementById(imgID).style.display = "none";
+    document.getElementById(imgID).src = "";
+    var titleID = stub + "_" + postfix + "_title"
+    document.getElementById(titleID).innerHTML = title;
+  }
+  var i;
+  for (i = 0; i < n_tables; i++) {
+    var table_ID = stub + "_" + postfix + "_table_" + i;
+    if( i != table_i ){
+      document.getElementById(table_ID).style.display = "none";
+    }
+    else{
+      document.getElementById(table_ID).style.display = "block";
+    }
+  }
+}
+</script>
+<style>
+.title {
+  margin: 5px;
+}
+.view-button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: 0.1s;
+  font-size: 16pxs;
+  margin: 2px;
+}
+.view-button:hover {
+  background-color: #0aa8a8;
+  color: white;
+}
+.disabled-view-button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  padding: 4px 6px;
+  font-size: 16pxs;
+  opacity: 0.3;
+}
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    'terms plotbox plotbox plotbox plotbox plotbox'
+    'spacer plot_buttons plot_buttons plot_buttons plot_buttons plot_buttons'
+    'meta extra extra extra extra extra';
+  grid-gap: 10px;
+  background-color: #2196F3;
+  padding: 10px;
+}
+
+.terms { grid-area: terms; }
+.plotbox { grid-area: plotbox;
+          overflow: scroll;}
+.spacer{ grid-area: spacer;}
+.plot_buttons{ grid-area: plot_buttons; }
+.extra { grid-area: extra;
+          overflow: scroll;}
+.meta { grid-area: meta; }
+
+.grid-container > div {
+  max-height: 330px;
+  overflow: scroll;
+  background-color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  padding: 15px;
+  font-size: small;
+}
+
+.collapsible {
+  background-color: rgba(33, 150, 243, 0.8);
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+.active, .collapsible:hover {
+  background-color: #2196F3;
+}
+
+.grid-container2 {
+  display: grid;
+  grid-template-areas:
+    'members2 upset2 upset2 upset2 upset2 upset2'
+    'spacer2 plot_buttons2 plot_buttons2 plot_buttons2 plot_buttons2 plot_buttons2';
+  grid-gap: 10px;
+  background-color: #DC143C;
+  padding: 10px;
+}
+
+.members2 { grid-area: members2;
+          overflow: scroll;}
+.spacer2{ grid-area: spacer2;}
+.plot_buttons2{ grid-area: plot_buttons2; }
+.upset2 { grid-area: upset2;
+          overflow: scroll;}
+
+.grid-container2 > div {
+  max-height: 540px;
+  overflow: scroll;
+  background-color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  padding: 15px;
+  font-size: small;
+}
+
+.collapsible2 {
+  background-color: rgba(220, 20, 60, 0.8);
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+.active, .collapsible2:hover {
+  background-color: #DC143C;
+}
+
+.grid-container3 {
+  display: grid;
+  grid-template-areas:
+    'overlaps3 heatmap3 heatmap3 heatmap3 heatmap3 heatmap3'
+    'spacer3a plot_buttons3 plot_buttons3 plot_buttons3 plot_buttons3 plot_buttons3'
+    'spacer3b extra3 extra3 extra3 extra3 extra3';
+  grid-gap: 10px;
+  background-color: #FFD700;
+  padding: 10px;
+}
+
+.overlaps3 { grid-area: overlaps3; }
+.heatmap3 { grid-area: heatmap3;
+          overflow: scroll;}
+.spacer3a{ grid-area: spacer3a;}
+.plot_buttons3{ grid-area: plot_buttons3; }
+.spacer3b{ grid-area: spacer3b;}
+.extra3 { grid-area: extra3;
+          overflow: scroll;}
+
+.grid-container3 > div {
+  max-height: 330px;
+  overflow: scroll;
+  background-color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  padding: 15px;
+  font-size: small;
+}
+
+.collapsible3a {
+  background-color: rgba(255, 215, 0, 0.8);
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+.active, .collapsible3a:hover {
+  background-color: #FFD700;
+}
+
+.collapsible3b {
+  background-color: rgba(255, 215, 0, 0.8);
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+.active, .collapsible3b:hover {
+  background-color: #FFD700;
+}
+
+.content {
+display: grid;
+background-color: #FFD700;
+padding-left: 10px;
+padding-top: 10px;
+}
+.navgrid-container {
+display: grid;
+grid-template-columns: auto;
+position: fixed; top: 0; left: 0; width:100%; height: 55px; z-index:1;
+}
+ul {
+list-style-type: none;
+margin: 0;
+padding: 0;
+background-color: #088F8F;
+top: 0; left: 0; width: 100%; height: 55px; z-index:1;
+}
+li {
+  float: left;
+}
+li a {
+  display: block;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+.navactive {
+  text-decoration:underline;
+}
+.logo {
+  display: block;
+  color: yellow;
+  text-align: center;
+  text-decoration: none;
+  padding: 9px 16px;
+  padding-right: 75px;
+  font-family: arial black, sans-serif;
+  font-size: 18px;
+}
+.rightlink {
+  float: right;
+}
+.subnav {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0aa8a8;
+}
+.dropdown {
+  float: left;
+  overflow: hidden;
+}
+.dropdown .dropbtn {
+  font-size: 16px;
+  border: none;
+  outline: none;
+  color: white;
+  font-weight: bold;
+  padding: 14px 16px;
+  background-color: inherit;
+  font-family: inherit;
+  margin: 0;
+}
+.dropbtnactive {
+  font-size: 16px;
+  border: none;
+  outline: none;
+  color: white;
+  text-decoration:underline;
+  font-weight: bold;
+  padding: 14px 16px;
+  background-color: inherit;
+  font-family: inherit;
+  margin: 0;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #0aa8a8;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+}
+.dropdown-content a {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  font-size: small;
+}
+.dropdown-content a:hover {
+  background-color: #088F8F;
+}
+.dropdown:hover .dropdown-content {
+  display: block;
+  position:fixed;
+  z-index: 9999;
+}
+
+.dropdownsub {
+  float: left;
+  overflow: hidden;
+}
+
+.dropdown-content .dropdownsub {
+  float: none;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdownsub-content{
+  display: none;
+  position: absolute;
+  background-color: #0aa8a8;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+}
+
+.dropdownsub-content a {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  font-size: small;
+}
+
+.dropdownsub:hover .dropdownsub-content {
+  display: block;
+  position:absolute;
+  z-index: 9999;
+  left: 50%;
+}
+
+.dropdownsubsub {
+  float: left;
+  overflow: hidden;
+}
+
+.dropdownsub-content .dropdownsubsub {
+  float: none;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdownsubsub-content{
+  display: none;
+  position: absolute;
+  background-color: #0aa8a8;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+}
+
+.dropdownsubsub-content a {
+  float: none;
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  font-size: small;
+}
+
+.dropdownsubsub:hover .dropdownsubsub-content {
+  display: block;
+  position:absolute;
+  z-index: 9999;
+  left: 50%;
+}
+
+.subtitlebanner {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0aa8a8;
+  margin-top:110px;
+  z-index:1
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black;
+}
+
+.buttontooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 500px;
+  background-color: grey;
+  color: white;
+  text-align: justify;
+  border-radius: 6px;
+  padding: 5px 5px;
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.buttontooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: black;
+  color: #fff;
+  opacity: 0.4;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+  top: 70%;
+  left: 50%;
+  margin-left: -100px;
+}
+
+.buttontooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.preclick-metacircos-button{}
+.preclick-metaupset-button{}
+.preclick-metaheatmapa-button{}
+.preclick-metaheatmapb-button{}
+.preclick-metaheatmapc-button{}
+.preclick-metalitsearch-button{}
+.preclick-communitycircos-button{}
+.preclick-communityupset-button{}
+.preclick-communityheatmapa-button{}
+.preclick-communityheatmapb-button{}
+.preclick-communityheatmapc-button{}
+.preclick-communitylitsearch-button{}
+</style>
+</head>
+<body style="background-color:#0aa8a8; font-family: arial, sans-serif;">
+<div class="navgrid-container">
+<div>
+<ul>
+<li class="logo">GeneFEAST</li>
+</ul>
+</div>
+<div>
+<ul class="subnav">
+<li class="dropdown">
+<button class="dropbtn" onclick="document.location='GeneFEAST_REPORT_hESC_k1.html'">Communities overview</button>
+<div class="dropdown-content">
+<a href="GeneFEAST_REPORT_hESC_k1.html">Meta communities, communities, and terms</a>
+<a href="gf_hESC_k1_communities_silhouette.html">Silhouette plot</a>
+<div class="dropdownsub" style="width:450px">
+<a href="javascript:;">Graphical grid search of community detection parameters</a>
+<div class="dropdownsub-content" style="width:450px">
+<a href="gf_hESC_k1_communities_paramcomparison_oc.html">Graphical grid search of community detection parameters (OC)</a>
+<a href="gf_hESC_k1_communities_paramcomparison_ji.html">Graphical grid search of community detection parameters (JI)</a>
+</div>
+</div>
+</div>
+</li> 
+<li class="dropdown">
+<button class="dropbtnactive" onclick="document.location='gf_hESC_k1.html'">Full report</button>
+<div class="dropdown-content">
+<a href="#">Meta communities</a>
+<a href="javascript:;">Communities</a>
+<div class="dropdownsub" style="width:300px">
+<a href="gf_hESC_k1.html#GO:0000122">Terms</a>
+<div class="dropdownsub-content" style="width:600px;max-height:200px;overflow:scroll;">
+<a href="gf_hESC_k1.html#GO:0000122">GO:0000122 - Negative Regulation of Transcription by RNA Polymerase II</a>
+</div>
+</div>
+</div>
+</li>
+<li class="rightlink"><a style="color:white;">hESC_k1</a></li>
+</ul>
+</div>
+</div>
+<div style="height:110px" id="GO:0000122"></div>
+<button type="button" class="collapsible3a">
+<table>
+<tr><td></td></tr>
+<tr>
+<td><h5 class="title">GO:0000122 Negative Regulation of Transcription by RNA Polymerase II</h5></td>
+</tr>
+</table></button>
+<div class="grid-container3">
+<div class="overlaps3" style="max-height: 325px;">
+<table style="font-size:small;white-space: nowrap;">
+<tr>
+<td>
+<b>Overlapping communities: </b>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<b>None</b>
+</td>
+<td>
+</td>
+</tr>
+</table>
+</div>
+<div class="spacer3a">
+</div>
+<div class="spacer3b">
+</div>
+<div class="heatmap3">
+<div style="width: 1200px;">
+<table><tr><td style="font-weight: bold;" id="GO:0000122_heatmap_title">Heatmap A of GO:0000122</td></tr></table>
+<img id="GO:0000122_heatmap" src="images_hESC_k1_AUTO/GO0000122__A_heatmap_.png" width="338" height="300">
+<div style="display:none;height:303px;padding:0px;border:0px;margin:0px;" id="GO:0000122_heatmap_table_0">
+<table style="font-size:small;white-space: nowrap;">
+<tr>
+<td>
+<b>Gene</b>
+</td>
+<td>
+<b>NCBI: Gene database</b>
+</td>
+<td>
+<b>NCBI: PubMed database (Gene only)</b>
+</td>
+</tr>
+<tr>
+<td>
+AR
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=AR" target="_blank">AR (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=AR[Title/Abstract]" target="_blank">AR (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+HESX1
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=HESX1" target="_blank">HESX1 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=HESX1[Title/Abstract]" target="_blank">HESX1 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+ID1
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=ID1" target="_blank">ID1 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=ID1[Title/Abstract]" target="_blank">ID1 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+NKX3-1
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=NKX3-1" target="_blank">NKX3-1 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=NKX3-1[Title/Abstract]" target="_blank">NKX3-1 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+PER3
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=PER3" target="_blank">PER3 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=PER3[Title/Abstract]" target="_blank">PER3 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+RARG
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=RARG" target="_blank">RARG (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=RARG[Title/Abstract]" target="_blank">RARG (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+SOX13
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=SOX13" target="_blank">SOX13 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=SOX13[Title/Abstract]" target="_blank">SOX13 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+SOX2
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=SOX2" target="_blank">SOX2 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=SOX2[Title/Abstract]" target="_blank">SOX2 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+TFAP2A
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=TFAP2A" target="_blank">TFAP2A (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=TFAP2A[Title/Abstract]" target="_blank">TFAP2A (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+ZNF219
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=ZNF219" target="_blank">ZNF219 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=ZNF219[Title/Abstract]" target="_blank">ZNF219 (NCBI: PubMed)</a>
+</td>
+</tr>
+<tr>
+<td>
+ZNF239
+</td>
+<td>
+<a href = "https://www.ncbi.nlm.nih.gov/gene?Db=gene&Cmd=DetailsSearch&Term=ZNF239" target="_blank">ZNF239 (NCBI: Gene)</a>
+</td>
+<td>
+<a href = "https://pubmed.ncbi.nlm.nih.gov/?term=ZNF239[Title/Abstract]" target="_blank">ZNF239 (NCBI: PubMed)</a>
+</td>
+</tr>
+</table>
+<div style="height:2500px;"></div>
+</div>
+</div>
+</div>
+<div class="plot_buttons3">
+<button class="view-button preclick-communityheatmapa-button"  onclick="changeImg( 'GO:0000122' , 'heatmap'  , 'images_hESC_k1_AUTO/GO0000122__A_heatmap_.png' ,300,'338','Heatmap A of GO:0000122',1)">Heatmap A (log2 FC)</button>
+<button class="view-button preclick-communityheatmapb-button"  onclick="changeImg( 'GO:0000122' , 'heatmap'  , 'images_hESC_k1_AUTO/GO0000122__B_heatmap_.png' ,300,'338','Heatmap B of GO:0000122',1)">Heatmap B (annotations x log2 FC)</button>
+<button class="view-button preclick-communityheatmapc-button"  onclick="changeImg( 'GO:0000122' , 'heatmap'  , 'images_hESC_k1_AUTO/GO0000122__C_heatmap_.png' ,300,'338','Heatmap C of GO:0000122',1)">Heatmap C (alphabetical)</button>
+<button class="view-button preclick-communitylitsearch-button"  onclick="changeTable( 'GO:0000122' , 0 , 1 ,'heatmap', true , 'Literature search')">Literature search</button>
+</div>
+<div class="extra3">
+<div style="width: 1200px;">
+<table><tr><td style="font-weight: bold;" id="GO:0000122_extra_title">GO:0000122</td></tr></table>
+<img id="GO:0000122_extra" src="images_hESC_k1_AUTO/GO0000122_hierarchy.png" width="688.4267631103074" height="300">
+</div>
+</div>
+</div>
+<script>
+var coll = document.getElementsByClassName("collapsible");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    var content = this.nextElementSibling;
+    if (content.style.display == "grid" || content.style.display == "") {
+      content.style.display = "none";
+    } else {
+      content.style.display = "grid";
+    }
+ });
+}
+</script>
+<script>
+var coll = document.getElementsByClassName("collapsible2");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    var content = this.nextElementSibling;
+    if (content.style.display == "grid" || content.style.display == "") {
+      content.style.display = "none";
+    } else {
+      content.style.display = "grid";
+    }
+ });
+}
+</script>
+<script>
+var coll = document.getElementsByClassName("collapsible3a");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    var content = this.nextElementSibling;
+    if (content.style.display == "grid" || content.style.display == "") {
+      content.style.display = "none";
+    } else {
+      content.style.display = "grid";
+    }
+ });
+}
+</script>
+<script>
+var coll = document.getElementsByClassName("collapsible3b");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    var content = this.nextElementSibling;
+    if (content.style.display == "grid" || content.style.display == "") {
+      content.style.display = "none";
+      content.nextElementSibling.style.display = "none";
+    } else {
+      content.style.display = "grid";
+      content.nextElementSibling.style.display = "grid";
+    }
+ });
+}
+</script>
+<script>
+var coll = document.getElementsByClassName("preclick-metacircos-button");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].click();}
+</script>
+<script>
+var coll = document.getElementsByClassName("preclick-communitycircos-button");
+var i;
+for (i = 0; i < coll.length; i++) {
+  coll[i].click();}
+</script>
+</body>
+</html>

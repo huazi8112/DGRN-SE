@@ -1,0 +1,10 @@
+FEAs:
+    - id: "hESC_k1"
+      goi_file: "hESC_k1_goi.csv"
+      fea_file: "GO_BP_hESC_k1_basic.csv"
+
+MAX_COMMUNITY_SIZE_THRESH: 10
+TOOLTIPS: True
+QUANT_DATA_TYPE: "log2 FC"
+HEATMAP_MIN: -2
+HEATMAP_MAX: 2

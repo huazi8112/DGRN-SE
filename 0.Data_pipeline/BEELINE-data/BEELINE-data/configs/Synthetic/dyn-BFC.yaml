@@ -1,0 +1,185 @@
+# Input Settings: initialize base input folder names,
+# dataset collections, and algorithms to run over
+input_settings:
+
+    # Base input directory
+    input_dir: "inputs/Synthetic/"
+
+    # Each dataset entry represents a condition group (same network, same cell
+    # count). Its subdirectories are individual simulation replicates listed
+    # under 'runs'. groundTruthNetwork is taken from replicate 1 and shared
+    # across all runs in the group.
+    datasets:
+
+        - dataset_id: "dyn-BFC/dyn-BFC-100"
+          should_run: [True]
+          groundTruthNetwork: "GroundTruthNetwork.csv"
+          runs:
+            - run_id: "dyn-BFC-100-1"
+            - run_id: "dyn-BFC-100-2"
+            - run_id: "dyn-BFC-100-3"
+            - run_id: "dyn-BFC-100-4"
+            - run_id: "dyn-BFC-100-5"
+            - run_id: "dyn-BFC-100-6"
+            - run_id: "dyn-BFC-100-7"
+            - run_id: "dyn-BFC-100-8"
+            - run_id: "dyn-BFC-100-9"
+            - run_id: "dyn-BFC-100-10"
+
+        - dataset_id: "dyn-BFC/dyn-BFC-200"
+          should_run: [True]
+          groundTruthNetwork: "GroundTruthNetwork.csv"
+          runs:
+            - run_id: "dyn-BFC-200-1"
+            - run_id: "dyn-BFC-200-2"
+            - run_id: "dyn-BFC-200-3"
+            - run_id: "dyn-BFC-200-4"
+            - run_id: "dyn-BFC-200-5"
+            - run_id: "dyn-BFC-200-6"
+            - run_id: "dyn-BFC-200-7"
+            - run_id: "dyn-BFC-200-8"
+            - run_id: "dyn-BFC-200-9"
+            - run_id: "dyn-BFC-200-10"
+
+        - dataset_id: "dyn-BFC/dyn-BFC-500"
+          should_run: [True]
+          groundTruthNetwork: "GroundTruthNetwork.csv"
+          runs:
+            - run_id: "dyn-BFC-500-1"
+            - run_id: "dyn-BFC-500-2"
+            - run_id: "dyn-BFC-500-3"
+            - run_id: "dyn-BFC-500-4"
+            - run_id: "dyn-BFC-500-5"
+            - run_id: "dyn-BFC-500-6"
+            - run_id: "dyn-BFC-500-7"
+            - run_id: "dyn-BFC-500-8"
+            - run_id: "dyn-BFC-500-9"
+            - run_id: "dyn-BFC-500-10"
+
+        - dataset_id: "dyn-BFC/dyn-BFC-2000"
+          should_run: [True]
+          groundTruthNetwork: "GroundTruthNetwork.csv"
+          runs:
+            - run_id: "dyn-BFC-2000-1"
+            - run_id: "dyn-BFC-2000-2"
+            - run_id: "dyn-BFC-2000-3"
+            - run_id: "dyn-BFC-2000-4"
+            - run_id: "dyn-BFC-2000-5"
+            - run_id: "dyn-BFC-2000-6"
+            - run_id: "dyn-BFC-2000-7"
+            - run_id: "dyn-BFC-2000-8"
+            - run_id: "dyn-BFC-2000-9"
+            - run_id: "dyn-BFC-2000-10"
+
+        - dataset_id: "dyn-BFC/dyn-BFC-5000"
+          should_run: [True]
+          groundTruthNetwork: "GroundTruthNetwork.csv"
+          runs:
+            - run_id: "dyn-BFC-5000-1"
+            - run_id: "dyn-BFC-5000-2"
+            - run_id: "dyn-BFC-5000-3"
+            - run_id: "dyn-BFC-5000-4"
+            - run_id: "dyn-BFC-5000-5"
+            - run_id: "dyn-BFC-5000-6"
+            - run_id: "dyn-BFC-5000-7"
+            - run_id: "dyn-BFC-5000-8"
+            - run_id: "dyn-BFC-5000-9"
+            - run_id: "dyn-BFC-5000-10"
+
+    algorithms:
+
+        - algorithm_id: "PIDC"
+          image: "grnbeeline/pidc:base"
+          should_run: [True]
+          params: {}
+
+        - algorithm_id: "GRNVBEM"
+          image: "grnbeeline/grnvbem:base"
+          should_run: [True]
+          params: {}
+
+        - algorithm_id: "GENIE3"
+          image: "grnbeeline/arboreto:base"
+          should_run: [True]
+          params: {}
+
+        - algorithm_id: "GRNBOOST2"
+          image: "grnbeeline/arboreto:base"
+          should_run: [True]
+          params: {}
+
+        - algorithm_id: "PPCOR"
+          image: "grnbeeline/ppcor:base"
+          should_run: [True]
+          params:
+              pVal: [0.01]
+
+        - algorithm_id: "SCODE"
+          image: "grnbeeline/scode:base"
+          should_run: [True]
+          params:
+              z: [4]
+              nIter: [100]
+              nRep: [5]
+
+        - algorithm_id: "SINCERITIES"
+          image: "grnbeeline/sincerities:base"
+          should_run: [True]
+          params:
+              nBins: [15]
+
+        - algorithm_id: "LEAP"
+          image: "grnbeeline/leap:base"
+          should_run: [True]
+          params:
+              # Default maxLag value is 0.3; reduced for large cell counts
+              maxLag: [0.10]
+
+        - algorithm_id: "GRISLI"
+          image: "grnbeeline/grisli:base"
+          should_run: [True]
+          params:
+              L: [5]
+              R: [1500]
+              alphaMin: [0.0]
+
+        - algorithm_id: "SINGE"
+          image: "grnbeeline/singe:0.4.1"
+          should_run: [True]
+          params:
+              lambda: [0.01]
+              dT: [5]
+              num_lags: [15]
+              kernel_width: [0.5]
+              prob_zero_removal: [0.0]
+              prob_remove_samples: [0.0]
+              family: ["gaussian"]
+              num_replicates: [2]
+
+        - algorithm_id: "SCRIBE"
+          image: "grnbeeline/scribe:base"
+          should_run: [True]
+          params:
+              # a list of delay values
+              delay: ["5,10,20,25"]
+              # any of 'RDI', 'uRDI', 'cRDI', or 'ucRDI'
+              method: ['ucRDI']
+              # lower detection limit (expression below this
+              # will be treated as zero)
+              lowerDetectionLimit: [0]
+              # expressionFamily: for synthetic data use uninormal,
+              # for mRNA count data use negbinomial.size()
+              expressionFamily: ['uninormal']
+              # log transform expression values or not
+              log: [False]
+              # ignore pseudotime values (and use experimental
+              # time points instead)
+              ignorePT: [True]
+
+
+# Output Settings: initialize base output folder names
+output_settings:
+
+    # Base output directory
+    output_dir: "outputs"
+    experiment_id: "Synthetic"

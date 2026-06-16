@@ -1,0 +1,37 @@
+hESC k1 network precision: GO co-annotation network vs GCN maprho network
+========================================================================
+
+Definitions
+- Original network: prewavelet-k1-hESC.mat -> maprho (34x34 GCN adjacency)
+- GO enrichment network: undirected edge if two genes share >=1 significant GO term
+- Strict GO network: edge if two genes share >=2 significant GO terms
+- Precision = TP / (TP + FP): fraction of GO-predicted edges that exist in GCN
+- Recall    = TP / (TP + FN): fraction of GCN edges recovered by GO network
+
+Overall comparison (GO >=1 shared term)
+  GCN edges (ground truth):     284
+  GO-implied edges (predicted): 333
+  TP / FP / FN:                 182 / 151 / 102
+  Precision:                    0.5465 (54.65%)
+  Recall:                       0.6408 (64.08%)
+  F1:                           0.5900
+  Jaccard:                      0.4184
+
+Strict comparison (GO >=2 shared terms)
+  GO-implied edges (predicted): 252
+  TP / FP / FN:                 141 / 111 / 143
+  Precision:                    0.5595 (55.95%)
+  Recall:                       0.4965 (49.65%)
+  F1:                           0.5261
+
+Top genes by edge-level F1 (GO>=1 vs GCN)
+  SOX2      F1=0.885  Prec=0.852  Rec=0.920  GCN_deg=25  GO_deg=27
+  TFAP2A    F1=0.868  Prec=0.885  Rec=0.852  GCN_deg=27  GO_deg=26
+  GRHL2     F1=0.800  Prec=0.769  Rec=0.833  GCN_deg=24  GO_deg=26
+  NFE2L3    F1=0.792  Prec=0.760  Rec=0.826  GCN_deg=23  GO_deg=25
+  HESX1     F1=0.783  Prec=0.692  Rec=0.900  GCN_deg=20  GO_deg=26
+  ARNT2     F1=0.760  Prec=0.704  Rec=0.826  GCN_deg=23  GO_deg=27
+  ZNF165    F1=0.723  Prec=0.680  Rec=0.773  GCN_deg=22  GO_deg=25
+  ELAVL2    F1=0.723  Prec=0.773  Rec=0.680  GCN_deg=25  GO_deg=22
+  PER3      F1=0.696  Prec=0.667  Rec=0.727  GCN_deg=22  GO_deg=24
+  TEAD4     F1=0.681  Prec=0.640  Rec=0.727  GCN_deg=22  GO_deg=25

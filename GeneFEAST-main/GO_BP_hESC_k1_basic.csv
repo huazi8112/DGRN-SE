@@ -1,0 +1,33 @@
+Type,ID,Description,GeneID
+GO,GO:0006357,Regulation of Transcription by RNA Polymerase II,TEAD4/TFAP2A/ARNT2/ZNF165/RARG/LMO3/SOX13/PRDM14/GRHL2/TRERF1/SOX2/AR/MYCN/PER3/CREB3L4/ZNF219/ID1/HESX1/NFE2L3/ZNF239/ITGA6/PPARGC1B/NKX3-1
+GO,GO:0006355,Regulation of DNA-templated Transcription,TEAD4/TFAP2A/ARNT2/ZNF165/SFMBT1/SOX13/PRDM14/GRHL2/TRERF1/ELAVL2/DEDD2/SOX2/AR/MYCN/CREB3L4/ZNF219/ID1/HESX1/NFE2L3/ZNF239/PPARGC1B/NKX3-1
+GO,GO:0045892,Negative Regulation of DNA-templated Transcription,TFAP2A/RARG/SFMBT1/SOX13/TRERF1/DEDD2/SOX2/AR/PER3/ZNF219/ID1/HESX1/ZNF239/NKX3-1
+GO,GO:0045944,Positive Regulation of Transcription by RNA Polymerase II,TFAP2A/ARNT2/RARG/LMO3/GRHL2/TRERF1/SOX2/AR/MYCN/CREB3L4/ITGA6/PPARGC1B/NKX3-1
+GO,GO:0000122,Negative Regulation of Transcription by RNA Polymerase II,SOX2/TFAP2A/AR/RARG/PER3/ZNF219/ID1/HESX1/SOX13/ZNF239/NKX3-1
+GO,GO:0045893,Positive Regulation of DNA-templated Transcription,TFAP2A/ARNT2/RARG/LMO3/GRHL2/TRERF1/SOX2/AR/MYCN/CREB3L4/ITGA6/PPARGC1B/NKX3-1
+GO,GO:1902679,Negative Regulation of RNA Biosynthetic Process,TFAP2A/SFMBT1/ZNF219/ID1/SOX13/TRERF1/DEDD2/NKX3-1
+GO,GO:0030518,Nuclear Receptor-Mediated Steroid Hormone Signaling Pathway,AR/TRERF1/PPARGC1B/NKX3-1
+GO,GO:0010468,Regulation of Gene Expression,SOX2/TFAP2A/ARNT2/AR/MYCN/ESRP1/ZNF219/SOX13/ELAVL2/PPARGC1B/NKX3-1
+GO,GO:0071383,Cellular Response to Steroid Hormone Stimulus,AR/TRERF1/NKX3-1
+GO,GO:2001141,Regulation of RNA Biosynthetic Process,SOX2/ARNT2/ZNF219/SOX13/ELAVL2/PPARGC1B/NKX3-1
+GO,GO:1902680,Positive Regulation of RNA Biosynthetic Process,SOX2/TFAP2A/ARNT2/AR/MYCN/TRERF1/NKX3-1
+GO,GO:0033574,Response to Testosterone,AR/NKX3-1
+GO,GO:0021983,Pituitary Gland Development,SOX2/HESX1
+GO,GO:0007417,Central Nervous System Development,SOX2/ARNT2/HESX1/GRHL2/DCLK1
+GO,GO:2001236,Regulation of Extrinsic Apoptotic Signaling Pathway,AR/ITGA6/DEDD2
+GO,GO:0007420,Brain Development,SOX2/ARNT2/HESX1/GRHL2
+GO,GO:0048732,Gland Development,SOX2/HESX1/NKX3-1
+GO,GO:0030520,Estrogen Receptor Signaling Pathway,AR/PPARGC1B
+GO,GO:0030521,Androgen Receptor Signaling Pathway,AR/NKX3-1
+GO,GO:1901654,Response to Ketone,AR/NKX3-1
+GO,GO:0035270,Endocrine System Development,SOX2/HESX1
+GO,GO:0048545,Response to Steroid Hormone,AR/NKX3-1
+GO,GO:0043627,Response to Estrogen,AR/TRIM25
+GO,GO:0030326,Embryonic Limb Morphogenesis,TFAP2A/RARG
+GO,GO:0030522,Intracellular Receptor Signaling Pathway,AR/TRIM25
+GO,GO:0010557,Positive Regulation of Macromolecule Biosynthetic Process,TFAP2A/AR/MYCN/NKX3-1
+GO,GO:1902895,Positive Regulation of miRNA Transcription,AR/MYCN
+GO,GO:1901655,Cellular Response to Ketone,AR/TRERF1
+GO,GO:0045600,Positive Regulation of Fat Cell Differentiation,LMO3/SOX13
+GO,GO:2000630,Positive Regulation of miRNA Metabolic Process,AR/MYCN
+GO,GO:0008285,Negative Regulation of Cell Population Proliferation,TFAP2A/AR/RARG/NKX3-1
