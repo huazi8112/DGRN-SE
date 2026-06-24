@@ -57,6 +57,7 @@ DGRN-SE/
 │   ├── 3.compare_enrichment_vs_original_network.py
 │   ├── 4.draw_go_network.py
 │   ├── 5.generate_supp_figs.py
+│   ├── 6.threshold_comparison.py
 │   ├── cluster_config.py
 │   └── hESC_k1_output/                # GeneFEAST reports and supplementary figures
 ├── images/                            # Figures and diagrams
@@ -302,7 +303,8 @@ hESC_k1_output/                        (HTML reports, heatmaps, silhouette plots
 | `2.build_gene_summary_table.py` | `prewavelet-k1-hESC.mat`, `hESC_k1_goi.csv`, `GO_BP_hESC_k1_basic.csv` | `hESC_k1_gene_summary.csv`, `hESC_k1_sensitive_genes.csv` | Merges log2FC, network degree, expression variability, and GO term count per gene; computes a composite sensitivity score |
 | `3.compare_enrichment_vs_original_network.py` | `prewavelet-k1-hESC.mat`, `GO_BP_hESC_k1_basic.csv` | `hESC_k1_network_precision_report.csv`, `hESC_k1_network_precision_summary.txt` | Builds a GO co-annotation network and compares it to the GCN maprho network (precision / recall / F1) |
 | `4.draw_go_network.py` | `prewavelet-k1-hESC.mat`, `GO_BP_hESC_k1_basic.csv`, `hESC_k1_gene_summary.csv` | `hESC_k1_output/FigS_GO_network.png` | Draws the GO co-annotation network (edge weight ∝ shared GO terms); highlights top-5 GO-enriched genes |
-| `5.generate_supp_figs.py` | same as above + hardcoded metrics | `hESC_k1_output/FigS1_network_consistency.png` | Generates Fig. S1 (4-panel): edge overlap bar chart, overall P/R/F1, per-gene F1 top-10, GO co-annotation network |
+| `5.generate_supp_figs.py` | same as above + hardcoded metrics | `hESC_k1_output/FigS1_network_consistency.png/.eps` | Generates Fig. S1 (4-panel): edge overlap bar chart, overall P/R/F1, per-gene F1 top-10, GO co-annotation network |
+| `6.threshold_comparison.py` | `hESC_k1_goi.csv`, `GO_BP_hESC_k1_basic.csv`, `500_ChIP-seq_hESC-network.csv`, adjacency xlsx / mat | `../threshold_validation_output/threshold_metrics.csv`, `threshold_F1_curve.png/.eps` | Multi-threshold validation (τ = 0.4–0.8): computes Precision / Recall / F1 vs ChIP-seq gold standard and GO co-annotation; plots F1 curves and edge-count bar chart |
 
 **Run order for hESC k1:**
 
@@ -323,6 +325,7 @@ python -m genefeast hESC_k1_setup.yml
 cd ..
 python 4.draw_go_network.py
 python 5.generate_supp_figs.py
+python 6.threshold_comparison.py
 ```
 
 To analyse k2, re-run steps 1 and 3 with `--cluster k2` after preparing

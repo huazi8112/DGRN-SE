@@ -1,10 +1,14 @@
 # Import libraries
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
+
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 # Constants
 GENE_SIZE = 500       # Number of genes
@@ -15,15 +19,15 @@ ROUNDS = 3            # Number of runs
 EPOCHS = 3000         # Training epochs
 LEARNING_RATE = 0.001 # Learning rate
 WEIGHT_DECAY = 5e-6   # Weight decay
-THRESHOLD = 0.6       # Binarization threshold
+THRESHOLD = 0.4       # Binarization threshold
 
 # Load data
-df = pd.read_excel('1.xlsx')
+df = pd.read_excel(SCRIPT_DIR / '1.xlsx')
 node_features = df.iloc[0:, 1:].values  # Convert to numpy array
 scaler = StandardScaler()
 
 # Load adjacency matrix 
-maprho = pd.read_excel('hESC-maprho-k1.xlsx', header=None)
+maprho = pd.read_excel(SCRIPT_DIR / 'hESC-maprho-k1.xlsx', header=None)
 maprho = maprho.to_numpy()
 
 # Create initial adjacency matrix
@@ -32,6 +36,10 @@ node_features = scaler.fit_transform(node_features)  # Normalize
 
 # Process adjacency matrix
 np.fill_diagonal(your_adj_matrix_AM, 0)  # Remove self-loops
+
+your_adj_matrix_AM=your_adj_matrix_AM+maprho
+
+
 your_adj_matrix_AM[your_adj_matrix_AM == 2] = 1  # Ensure binary
 
 # Normalize adjacency matrix
@@ -106,7 +114,7 @@ def train(epoch):
     
     if epoch == EPOCHS - 1:
         final_score = score.detach().cpu().clone()
-        torch.save(final_score, 'final_score.pth')
+        torch.save(final_score, SCRIPT_DIR / 'final_score.pth')
     return loss.item()
 
 # Main training loop
@@ -119,7 +127,7 @@ for run in range(ROUNDS):
         loss = train(epoch)
         print(f'Run {run+1} | Epoch {epoch}, Loss: {loss:.4f}')
     
-    final_score = torch.load('final_score.pth')
+    final_score = torch.load(SCRIPT_DIR / 'final_score.pth')
     score_collection.append(final_score)
 
 # Process final results
@@ -130,4 +138,8 @@ avg_score.fill_diagonal_(0)  # Zero diagonal
 # Save results
 df_avg = pd.DataFrame(torch.sigmoid(avg_score).numpy())
 df_avg = (df_avg > THRESHOLD).astype(int)
-df_avg.to_excel('mESC-averaged_final_adj-k1.xlsx', index=False, header=False)
+df_avg.to_excel(
+    SCRIPT_DIR / f'hESC-averaged_final_adj-k1-{THRESHOLD}.xlsx',
+    index=False,
+    header=False,
+)

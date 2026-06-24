@@ -453,10 +453,12 @@ class heatmapDrawer:
         ax2.set_yticklabels(ax2.get_yticklabels(), rotation=0, fontsize=30)
 
         pyplot.subplots_adjust(hspace=0.7)
-        pyplot.savefig(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__A_heatmap_" + postfix + ".png", bbox_inches="tight")
+        heatmap_a_base = self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__A_heatmap_" + postfix
+        pyplot.savefig(heatmap_a_base + ".png", bbox_inches="tight")
+        pyplot.savefig(heatmap_a_base + ".eps", format="eps", bbox_inches="tight")
         pyplot.close()
         
-        image = Image.open(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__A_heatmap_" + postfix + ".png")
+        image = Image.open(heatmap_a_base + ".png")
         w,h = image.size
         new_w_A = int(self.etg.new_h * w/h)
         image.close()
@@ -536,10 +538,12 @@ class heatmapDrawer:
 
         pyplot.subplots_adjust(hspace=0.7)
         
-        pyplot.savefig(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__B_heatmap_" + postfix + ".png", bbox_inches="tight")
+        heatmap_b_base = self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__B_heatmap_" + postfix
+        pyplot.savefig(heatmap_b_base + ".png", bbox_inches="tight")
+        pyplot.savefig(heatmap_b_base + ".eps", format="eps", bbox_inches="tight")
         pyplot.close()
 
-        image = Image.open(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__B_heatmap_" + postfix + ".png")
+        image = Image.open(heatmap_b_base + ".png")
         w,h = image.size
         new_w_B = int(self.etg.new_h * w/h)
         image.close()
@@ -594,9 +598,11 @@ class heatmapDrawer:
 
         pyplot.subplots_adjust(hspace=0.7)
         
-        pyplot.savefig(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__C_heatmap_" + postfix + ".png", bbox_inches="tight")
+        heatmap_c_base = self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__C_heatmap_" + postfix
+        pyplot.savefig(heatmap_c_base + ".png", bbox_inches="tight")
+        pyplot.savefig(heatmap_c_base + ".eps", format="eps", bbox_inches="tight")
         pyplot.close()
-        image = Image.open(self.etg.abs_images_dir + self.etg.name.replace(':', '').replace(' ', '') + "__C_heatmap_" + postfix + ".png")
+        image = Image.open(heatmap_c_base + ".png")
         w,h = image.size
         new_w_C = int(self.etg.new_h * w/h)
         image.close()

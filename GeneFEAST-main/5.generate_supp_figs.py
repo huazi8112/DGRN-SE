@@ -62,14 +62,12 @@ def extract_genes(name_array) -> list[str]:
 
 
 def build_go_network():
-    mat = scipy.io.loadmat(
-        BASE.parent
-        / "500_ChIP-seq_hESC"
-        / "3.Build a gene network"
-        / "results"
-        / "prewavelet-k1-hESC.mat"
-    )
-    gene_list = extract_genes(mat["name"])
+    mat_path = BASE.parent / "3.Build a gene network" / "prewavelet-k1-hESC.mat"
+    if mat_path.exists():
+        mat = scipy.io.loadmat(mat_path)
+        gene_list = extract_genes(mat["name"])
+    else:
+        gene_list = pd.read_csv(BASE / "hESC_k1_goi.csv")["gene_name"].tolist()
     fea = pd.read_csv(BASE / "GO_BP_hESC_k1_basic.csv")
     summary = pd.read_csv(BASE / "hESC_k1_gene_summary.csv")
 
@@ -232,8 +230,11 @@ def main() -> None:
 
     out_path = OUT / "FigS1_network_consistency.png"
     plt.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
+    out_eps = OUT / "FigS1_network_consistency.eps"
+    plt.savefig(out_eps, format="eps", bbox_inches="tight", facecolor="white")
     plt.close()
     print(f"Saved: {out_path}")
+    print(f"Saved: {out_eps}")
 
 
 if __name__ == "__main__":
