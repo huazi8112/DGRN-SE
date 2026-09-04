@@ -1,9 +1,10 @@
 clear,clc;
-load adduwavelet-500-(all)-hESC-merge.mat
-load merged_data-hESC.mat
-
+% load adduwavelet-500-(all)-hESC-merge.mat
+% load merged_data-hESC.mat
+load adduwaveletk1-500-(all)-hESC-noGAE-0.4.mat
+load prewavelet-k1-hESC-noGAE-0.4.mat
 % Filter genes below threshold
-new_point = find(mean(H_point_value,2)<0.45);
+new_point = find(mean(H_point_value,2)<0.5);
 new_name = name(new_point);
 
 % Filter non-zero connections

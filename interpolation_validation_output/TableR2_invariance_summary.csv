@@ -1,0 +1,3 @@
+Dataset,n_genes,n_cells,coexpr_r,sign_concord_%,AUROC_orig,AUROC_interp,AUPRC_orig,AUPRC_interp,ARI_k10,ACF_maxdiff,info_ratio,Ne_raw_cells_%
+hESC,862,758,0.9998,99.87,0.4667,0.4645,0.0113,0.01124,0.814,0.0258,0.1228,2.74
+mESC,675,421,0.9999,99.97,0.5204,0.5196,0.04535,0.0453,0.62,0.0128,0.1162,1.35

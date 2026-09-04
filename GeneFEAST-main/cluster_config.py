@@ -2,12 +2,7 @@
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-RESULTS = (
-    BASE.parent
-    / "500_ChIP-seq_hESC"
-    / "3.Build a gene network"
-    / "results"
-)
+RESULTS = BASE.parent / "3.Build a gene network"
 
 CLUSTERS = {
     "k1": {

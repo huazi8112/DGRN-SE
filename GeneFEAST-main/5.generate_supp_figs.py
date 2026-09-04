@@ -223,11 +223,6 @@ def main() -> None:
     # Panel D
     draw_panel_d(ax4, graph, top5, log2fc, isolated)
 
-    fig.suptitle(
-        "Fig. S1  GCN network vs GO co-annotation network - hESC k1 subnetwork",
-        fontsize=12, fontweight="bold", y=0.98,
-    )
-
     out_path = OUT / "FigS1_network_consistency.png"
     plt.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     out_eps = OUT / "FigS1_network_consistency.eps"

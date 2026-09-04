@@ -1,0 +1,176 @@
+{
+  "dataset": "500_ChIP-seq_hESC",
+  "n_genes": 862,
+  "n_cells": 758,
+  "n_interpolated_points": 3790,
+  "margin_fraction": 0.1,
+  "trajectory_fidelity": {
+    "roundtrip_max_abs_error": 0.9271454416528613,
+    "roundtrip_median_abs_error": 0.022966330079611907,
+    "roundtrip_nrmse_pct": 0.46309324779315986,
+    "every_point_bracketed_by_its_two_observations": true,
+    "max_distance_to_nearest_observation_in_cells": 0.49986803906044486
+  },
+  "grn_recovery": {
+    "n_gold_edges": 4435,
+    "auroc_original": 0.466728219138846,
+    "auroc_interpolated": 0.4645427823945224,
+    "auprc_original": 0.011295724653429713,
+    "auprc_interpolated": 0.011238434640818102,
+    "early_precision_original": 0.014656144306651634,
+    "early_precision_interpolated": 0.014205186020293123
+  },
+  "grn_recovery_time_shuffle_control": {
+    "n_gold_edges": 4435,
+    "auroc_original": 0.466728219138846,
+    "auroc_interpolated": 0.4999342895714617,
+    "auprc_original": 0.011295724653429713,
+    "auprc_interpolated": 0.01197582342840347,
+    "early_precision_original": 0.014656144306651634,
+    "early_precision_interpolated": 0.010597519729425029
+  },
+  "clustering_ari": {
+    "interpolation": {
+      "ari_k5": 0.9446477265755356,
+      "ari_k10": 0.8143699679734023,
+      "ari_k15": 0.5653045045106865
+    },
+    "reference_kmeans_reseed": {
+      "ari_k5": 0.954769849380816,
+      "ari_k10": 0.5463470373732392,
+      "ari_k15": 0.48938359678189336
+    },
+    "reference_split_half": {
+      "ari_k5": 0.9507316968376287,
+      "ari_k10": 0.5182265538041415,
+      "ari_k15": 0.487044480310586
+    },
+    "control_time_shuffle": {
+      "ari_k5": 0.0010165206766598557,
+      "ari_k10": 5.083702476797627e-05,
+      "ari_k15": 0.0023606860313533933
+    }
+  },
+  "column_subsampling": {
+    "n_draws": 20,
+    "mean_of_mean_expression": 15.8912881513095,
+    "between_draw_sd_of_gene_means": 0.14385541529085175,
+    "edge_weight_pearson_mean": 0.9975001464726111,
+    "edge_weight_pearson_min": 0.9960971774767196
+  },
+  "effective_sample_size": {
+    "resid_var_original_grid": 0.8150095632492831,
+    "resid_var_interpolated_grid": 0.10005809237401929,
+    "information_ratio_interp_over_original": 0.12276922490959163,
+    "n_original_cells": 758,
+    "n_selected_columns": 500,
+    "acf_by_real_cell_lag": {
+      "lags": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "original": [
+        0.946705464430985,
+        0.9438643564979716,
+        0.9162997969837661,
+        0.9019486790430096,
+        0.8839985533735897,
+        0.8703837998528713,
+        0.8571789912234833,
+        0.845886069419681
+      ],
+      "interpolated_matched_distance": [
+        0.9724928691113975,
+        0.9567663255645444,
+        0.9349957066447923,
+        0.9175900366391323,
+        0.9006920766934525,
+        0.8861841012718557,
+        0.8730095357101637,
+        0.8613693706089101
+      ]
+    },
+    "autocorr_max_abs_diff_matched_distance": 0.025787404680412518,
+    "autocorr_mean_abs_diff_matched_distance": 0.017104288927361364,
+    "lag1_autocorr_original_cells": 0.946705464430985,
+    "ess_original_cells": 20.75160248914251,
+    "ess_original_as_pct_of_n_cells": 2.737678428646769,
+    "note_on_selected_columns": "500 columns drawn from 3790 grid points sit ~1.5 real-cell-widths apart on average, not 1; their raw lag-1 autocorrelation is therefore NOT directly comparable to the raw-cell lag-1 figure above and is reported only as a diagnostic, not as an interpolation-attributable effect.",
+    "mean_lag1_autocorr_of_selected_columns": 0.9667880894400106,
+    "ess_after_subsampling_uncontrolled_spacing": 8.443387633899523
+  },
+  "coexpression": {
+    "interpolation": {
+      "pearson_of_edge_weights": 0.9998448836789527,
+      "spearman_of_edge_weights": 0.9998692698352968,
+      "mantel_p": 0.002,
+      "mean_abs_delta_r": 0.01257429298971398,
+      "p95_abs_delta_r": 0.026398625217008392,
+      "mean_abs_delta_z": 0.017541248282788035,
+      "sign_concordance_pct": 99.86930429463393,
+      "top1pct_edge_jaccard": 0.9403921568627451,
+      "top5pct_edge_jaccard": 0.9556281618887015
+    },
+    "reference_split_half": {
+      "pearson_of_edge_weights": 0.9960351306365599,
+      "spearman_of_edge_weights": 0.9952333651102302,
+      "mantel_p": 0.002,
+      "mean_abs_delta_r": 0.02949850238048885,
+      "p95_abs_delta_r": 0.0806304575673267,
+      "mean_abs_delta_z": 0.03689469175693684,
+      "sign_concordance_pct": 98.23250900722465,
+      "top1pct_edge_jaccard": 0.8195636185339544,
+      "top5pct_edge_jaccard": 0.8610832497492478
+    },
+    "control_time_shuffle": {
+      "pearson_of_edge_weights": 0.0013961300216398117,
+      "spearman_of_edge_weights": 0.0018011669980381138,
+      "mantel_p": 0.176,
+      "mean_abs_delta_r": 0.39339773890482543,
+      "p95_abs_delta_r": 0.7595998847573551,
+      "mean_abs_delta_z": 0.4490733080601641,
+      "sign_concordance_pct": 50.097145983060756,
+      "top1pct_edge_jaccard": 0.005282405526208858,
+      "top5pct_edge_jaccard": 0.02624374325931252
+    },
+    "control_noise_25pct": {
+      "pearson_of_edge_weights": 0.9996250023807108,
+      "spearman_of_edge_weights": 0.9995593956230461,
+      "mantel_p": 0.002,
+      "mean_abs_delta_r": 0.024742968441530514,
+      "p95_abs_delta_r": 0.05024352570124885,
+      "mean_abs_delta_z": 0.03691871812959983,
+      "sign_concordance_pct": 99.45026961041901,
+      "top1pct_edge_jaccard": 0.8832783557472723,
+      "top5pct_edge_jaccard": 0.9300982992666562
+    }
+  },
+  "distribution": {
+    "interpolation": {
+      "median_p": 0.9929127673593695,
+      "rejected_raw_pct": 0.0,
+      "rejected_fdr_pct": 0.0
+    },
+    "reference_split_half": {
+      "median_p": 0.9284428486792332,
+      "rejected_raw_pct": 0.0,
+      "rejected_fdr_pct": 0.0
+    },
+    "control_noise_25pct": {
+      "median_p": 0.7224689046961339,
+      "rejected_raw_pct": 15.4292343387471,
+      "rejected_fdr_pct": 9.976798143851507
+    },
+    "control_scale_5pct": {
+      "median_p": 1.5983399717379244e-10,
+      "rejected_raw_pct": 97.09976798143852,
+      "rejected_fdr_pct": 96.63573085846868
+    }
+  }
+}

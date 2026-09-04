@@ -1,0 +1,46 @@
+# Conda environment for the core DGRN-SE Python pipeline
+# (data pipeline + Graph Autoencoder + result plotting/notebook).
+#
+# Create with:
+#   conda env create -f environment.yml
+# Activate with:
+#   conda activate dgrn-se
+#
+# NOTE: the GO-enrichment step (GeneFEAST-main/, `python -m genefeast ...`)
+# requires Python ==3.12.* exactly (pinned by the `genefeast` package itself)
+# plus its own larger dependency set — keep it in a separate environment,
+# e.g.:
+#   conda create -n genefeast python=3.12 && conda activate genefeast
+#   pip install genefeast==1.0.1
+# (genefeast==1.0.1 pulls in matching pins for numpy, pandas, scipy,
+# matplotlib, networkx, seaborn, upsetplot, goatools, etc. — see
+# requirements.txt for the full list.)
+#
+# NOTE: MATLAB R2024a (or later) is required separately for the .m scripts
+# in 1.Data preprocessing/, 2.kmeans++/, 3.Build a gene network/getpre.m,
+# 4.Identify sensitive genes and gene combinations/, and 5.Draw gene
+# subnetworks/. Conda cannot install MATLAB.
+#
+# NOTE: the optional R step (0.Data_pipeline/02_beeline_preprocess.R, full
+# GEO rebuild) needs R 4.x + Bioconductor packages (slingshot,
+# SingleCellExperiment, destiny, scran, gam, data.table, Rtsne, cluster) —
+# see README.md Section 1. Not installable via this file.
+name: dgrn-se
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - pandas=2.1.4
+  - scipy=1.11.4
+  - scikit-learn=1.3.2
+  - networkx=3.2.1
+  - matplotlib=3.8.2
+  - openpyxl=3.1.2
+  - pytorch=2.1.2
+  - cpuonly            # remove this line and install a CUDA build of pytorch for GPU support
+  - jupyterlab=4.0.9
+  - notebook=7.0.6
+  - ipykernel=6.27.1

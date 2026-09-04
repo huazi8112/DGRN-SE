@@ -19,7 +19,7 @@ ROUNDS = 3            # Number of runs
 EPOCHS = 3000         # Training epochs
 LEARNING_RATE = 0.001 # Learning rate
 WEIGHT_DECAY = 5e-6   # Weight decay
-THRESHOLD = 0.4       # Binarization threshold
+THRESHOLD = 0.6       # Binarization threshold
 
 # Load data
 df = pd.read_excel(SCRIPT_DIR / '1.xlsx')
@@ -127,7 +127,7 @@ for run in range(ROUNDS):
         loss = train(epoch)
         print(f'Run {run+1} | Epoch {epoch}, Loss: {loss:.4f}')
     
-    final_score = torch.load(SCRIPT_DIR / 'final_score.pth')
+    final_score = torch. load(SCRIPT_DIR / 'final_score.pth')
     score_collection.append(final_score)
 
 # Process final results

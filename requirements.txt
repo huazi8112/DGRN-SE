@@ -1,0 +1,63 @@
+# DGRN-SE — core Python environment
+# ------------------------------------------------------------------
+# Covers:
+#   0.Data_pipeline/            (generateExpInputs.py, run_all_generateExpInputs.py)
+#   3.Build a gene network/     (GCNtest.py — Graph Autoencoder)
+#   GeneFEAST-main/*.py         (scripts 1-6, orchestration only)
+#   plot/, demo/                (notebook + plotting utilities)
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# Tested with Python 3.10 / 3.11 on Windows 11.
+# ------------------------------------------------------------------
+
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.3.2
+networkx==3.2.1
+matplotlib==3.8.2
+openpyxl==3.1.2
+
+# Deep learning (Graph Autoencoder in 3.Build a gene network/GCNtest.py).
+# CPU wheel by default; for a CUDA build, install torch separately first by
+# following https://pytorch.org/get-started/locally/ and then comment out
+# the line below before running `pip install -r requirements.txt`.
+torch==2.1.2
+
+# Notebook support (demo/DGRN_SE_Demo.ipynb)
+jupyterlab==4.0.9
+notebook==7.0.6
+ipykernel==6.27.1
+
+# --------------------------------------------------------------------------
+# NOTE on PyTorch Geometric: the README's system-requirements section lists
+# `PyTorch Geometric` because it is part of the broader GAE toolkit the
+# method is described with in the paper. The GAE encoder that ships in this
+# repository (GCNtest.py) is implemented with plain torch.nn layers and does
+# NOT import torch_geometric, so it is not required to reproduce the
+# provided scripts. If you extend the encoder to use torch_geometric layers,
+# install a version matched to torch==2.1.2, e.g.:
+#   pip install torch-geometric==2.4.0
+# --------------------------------------------------------------------------
+
+# --------------------------------------------------------------------------
+# OPTIONAL — GO enrichment step (GeneFEAST-main/, `python -m genefeast ...`)
+# `genefeast` pins Python ==3.12.* exactly and its own exact dependency
+# versions, which conflicts with the Python 3.10/3.11 pins above. Install it
+# in a *separate* environment (e.g. GeneFEAST-main/genefeast_env/):
+#   python -m venv GeneFEAST-main/genefeast_env
+#   GeneFEAST-main/genefeast_env/Scripts/activate   (Windows)
+#   pip install genefeast==1.0.1
+# `genefeast==1.0.1` alone pulls in the exact versions it was tested with:
+# matplotlib==3.8.4, numpy==1.26.4, pandas==2.2.2, seaborn==0.13.2,
+# upsetplot==0.9.0, goatools==1.4.4, scipy==1.13.0, networkx==3.3,
+# lxml==5.2.1, beautifulsoup4==4.12.3, pillow==10.3.0, PyYAML==6.0.1,
+# scikit-learn==1.5.2, python-circos==0.3.0, pydot==3.0.2.
+#
+# OPTIONAL — R step (0.Data_pipeline/02_beeline_preprocess.R, full GEO rebuild)
+# Not pip-installable; see README.md Section 1 for the required R 4.x /
+# Bioconductor packages (slingshot, SingleCellExperiment, destiny, scran,
+# gam, data.table, Rtsne, cluster).
+# --------------------------------------------------------------------------

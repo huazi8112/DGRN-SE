@@ -17,9 +17,7 @@ OUT  = BASE / "hESC_k1_output"
 
 # ── Load data ──────────────────────────────────────────────────────────────────
 mat = scipy.io.loadmat(
-    BASE.parent / "500_ChIP-seq_hESC"
-    / "3.Build a gene network" / "results"
-    / "prewavelet-k1-hESC.mat"
+    BASE.parent / "3.Build a gene network" / "prewavelet-k1-hESC.mat"
 )
 genes = []
 for n in mat["name"].flatten():

@@ -1,7 +1,7 @@
 clear, clc
 
-load prewavelet-k1-hESC.mat
-load init_indext_wavelet-k1-hESC.mat
+load prewavelet-k1-hESC-noGAE-0.8.mat
+load init_indext_wavelet-k1-hESC-noGAE-0.8.mat
 
 delete(gcp('nocreate')); 
 % Parallel pool setup
@@ -123,5 +123,5 @@ end
 %% Save results
 new_name=name;
 StackedButterflyPlot(H_point_value(:, 1:3)', H_point_value(:, 4:6)', new_name);
-savefig(gcf, 'final-plot-k1-hESC.fig');
-save adduwaveletk1-500-(all)-hESC.mat H_point_value;
+savefig(gcf, 'final-plot-k1-hESC-noGAE-0.8.fig');
+save adduwaveletk1-500-(all)-hESC-noGAE-0.8.mat H_point_value;

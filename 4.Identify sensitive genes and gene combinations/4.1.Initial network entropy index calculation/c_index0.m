@@ -1,6 +1,7 @@
 clear, clc
 delete(gcp('nocreate'))
-load prewavelet-k1-hESC.mat
+%load prewavelet-k1-hESC.mat
+load prewavelet-k1-hESC-noGAE-0.8.mat
 
 adjecent = maprho;
 L = 3; % Sliding window length
@@ -122,4 +123,4 @@ delta_record(delta_record > 10) = 0;
 Stem3D(X, Y, delta_record')
 
 savefig(gcf, 'error-K1-hESC.fig');
-save init_indext_wavelet-k1-hESC.mat H0 t0 H
+save init_indext_wavelet-k1-hESC-noGAE-0.8.mat H0 t0 H

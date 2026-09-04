@@ -7,13 +7,7 @@ import pandas as pd
 import scipy.io
 
 BASE = Path(__file__).resolve().parent
-MAT_FILE = (
-    BASE.parent
-    / "500_ChIP-seq_hESC"
-    / "3.Build a gene network"
-    / "results"
-    / "prewavelet-k1-hESC.mat"
-)
+MAT_FILE = BASE.parent / "3.Build a gene network" / "prewavelet-k1-hESC.mat"
 GOI_FILE = BASE / "hESC_k1_goi.csv"
 FEA_FILE = BASE / "GO_BP_hESC_k1_basic.csv"
 OUTPUT = BASE / "hESC_k1_gene_summary.csv"

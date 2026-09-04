@@ -1,0 +1,10 @@
+Property,hESC delta%,hESC margin_used,hESC equivalent,mESC delta%,mESC margin_used,mESC equivalent
+Mean expression level,0.007,0.0003,True,0.007,0.0003,True
+Expression variability (SD),-1.438,0.0275,True,-0.855,0.0153,True
+Coefficient of variation,-1.323,0.0183,True,-0.851,0.012,True
+Median expression,-0.029,0.002,True,0.008,0.0009,True
+Inter-quartile range,-1.024,0.0152,True,-0.466,0.0082,True
+Distribution skewness,2.574,0.0457,True,1.968,0.0255,True
+Distribution kurtosis,-12.556,0.0906,True,-8.146,0.1067,False
+Temporal trend (OLS slope),0.016,0.0002,True,0.001,0.0001,True
+Dynamic range (max - min),-0.447,0.014,True,-0.569,0.0141,True

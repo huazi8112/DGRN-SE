@@ -11,12 +11,47 @@
 ## 1. System Requirements
 
 - **MATLAB** R2024a (or later) on Windows 11
-- **Python** 3.8+ with packages:
-  - Core pipeline: `PyTorch`, `PyTorch Geometric`, `pandas`, `numpy`, `openpyxl`
+- **Python** 3.10/3.11 for the core pipeline, **Python 3.12** for the GO-enrichment step (see §1a)
+  - Core pipeline: `torch`, `pandas`, `numpy`, `scipy`, `scikit-learn`, `networkx`, `matplotlib`, `openpyxl`
   - Data pipeline (`0.Data_pipeline/`): `pandas`, `numpy`
-  - GO analysis (`GeneFEAST-main/`): `pandas`, `numpy`, `scipy`, `networkx`, `matplotlib`
+  - GO analysis (`GeneFEAST-main/`): `genefeast` (pulls in `goatools`, `seaborn`, `upsetplot`, `pycircos`, ...), `pandas`, `numpy`, `scipy`, `networkx`, `matplotlib`
 - **R** 4.x (optional, only for Step 2 of `0.Data_pipeline/` — full GEO rebuild)
   - Packages: `slingshot`, `SingleCellExperiment`, `destiny`, `scran`, `gam`, `data.table`, `Rtsne`, `cluster`
+
+> The GAE encoder shipped in this repo (`GCNtest.py`) is implemented with
+> plain `torch.nn` layers; it does not import `torch_geometric`, so PyTorch
+> Geometric is not required to reproduce the provided scripts.
+
+### 1a. Reproducibility artifacts (pinned environment, demo, one-shot runner)
+
+| Artifact | Purpose |
+|---|---|
+| [`requirements.txt`](requirements.txt) | pip-pinned Python environment for the whole repo (core pipeline pins, plus a documented optional block for the GeneFEAST/R steps) |
+| [`environment.yml`](environment.yml) | conda equivalent of `requirements.txt` (env name `dgrn-se`, Python 3.10) |
+| [`demo/DGRN_SE_Demo.ipynb`](demo/DGRN_SE_Demo.ipynb) | end-to-end demo notebook on the hESC dataset (live GAE + GO-enrichment steps; MATLAB steps loaded from provided outputs) |
+| [`run_pipeline.py`](run_pipeline.py) | CLI orchestrator that runs every pipeline step (Python steps directly, MATLAB steps via `matlab -batch`) in order |
+
+**Quick start:**
+
+```bash
+# 1. Core environment
+conda env create -f environment.yml && conda activate dgrn-se
+# or: pip install -r requirements.txt
+
+# 2. Try the demo notebook
+jupyter lab demo/DGRN_SE_Demo.ipynb
+
+# 3. Or run the full pipeline end-to-end
+python run_pipeline.py --list
+python run_pipeline.py                # every step, hESC, cluster k1
+python run_pipeline.py --skip-matlab  # Python-only steps (data pipeline, GAE, GO enrichment)
+
+# 4. GO-enrichment step needs its own env (Python ==3.12.* exactly, pinned
+#    by the `genefeast` package) — see the OPTIONAL block in requirements.txt
+python -m venv GeneFEAST-main/genefeast_env
+GeneFEAST-main/genefeast_env/Scripts/activate   # Windows
+pip install genefeast==1.0.1
+```
 
 ---
 
@@ -38,11 +73,21 @@ The framework is validated on three datasets: **hESC**, **mESC**, and **GM**. Th
 
 ## 3. Repository Structure
 
+`500_ChIP-seq_<dataset>/` is the general, multi-dataset layout. **This
+checked-in copy of the repo holds the hESC dataset directly at the repo
+root** (a flat, single-dataset layout — i.e. `1.Data preprocessing/` instead
+of `500_ChIP-seq_hESC/1.Data preprocessing/`); `run_pipeline.py` and the
+GeneFEAST scripts auto-detect whichever layout is present.
+
 ```
 DGRN-SE/
 │
+├── environment.yml, requirements.txt  # Core Python env (see §1a)
+├── run_pipeline.py                    # End-to-end pipeline orchestrator (see §1a)
+├── demo/
+│   └── DGRN_SE_Demo.ipynb             # Demo notebook (see §1a)
 ├── 0.Data_pipeline/                   # Data preparation pipeline (GEO → 6 input CSVs)
-├── 500_ChIP-seq_hESC/                 # hESC dataset analysis
+├── 500_ChIP-seq_hESC/                 # hESC dataset analysis (multi-dataset layout only)
 │   ├── 1.Data preprocessing/
 │   ├── 2.kmeans++/
 │   ├── 3.Build a gene network/
@@ -385,6 +430,11 @@ Step 8:  GeneFEAST-main/ pipeline →  GO enrichment analysis & supplementary fi
 ```
 
 > **Note:** The `.mat` files in different folders need to be updated/transferred between steps during operation. Ensure the output `.mat` files from each step are copied to the appropriate input folder for the next step.
+
+> **Automated version:** `run_pipeline.py` runs Steps 0–9 above in order,
+> copying the `.mat`/output files between folders automatically, invoking
+> MATLAB via `matlab -batch` for the `.m` steps (or skipping them with
+> instructions if MATLAB isn't on `PATH`). See §1a for setup and usage.
 
 ---
 
